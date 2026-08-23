@@ -51,8 +51,10 @@ function Index() {
         <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
         <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-5 py-28 md:py-36">
           <div className="hazard-stripe mb-8 h-1.5 w-28" />
-          <p className="text-stencil mb-4 text-xs text-primary">Unidad Canina Operativa · Formación online</p>
-          <h1 className="max-w-2xl text-5xl leading-[0.95] md:text-7xl">
+          <p className="text-stencil mb-4 max-w-full text-xs text-primary">
+            Unidad Canina Operativa · Formación online
+          </p>
+          <h1 className="max-w-2xl text-4xl leading-[0.95] sm:text-5xl md:text-7xl">
             Adiestra como una
             <br />
             <span className="text-primary">unidad K-9</span>
@@ -116,7 +118,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-8">
-        <div className="surface-panel flex flex-col items-start gap-6 p-10 md:flex-row md:items-center md:justify-between">
+        <div className="surface-panel flex flex-col items-start gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-xl">
             <h2 className="text-2xl md:text-3xl">
               ¿Formación para tu <span className="text-primary">unidad</span>?

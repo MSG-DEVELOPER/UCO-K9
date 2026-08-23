@@ -12,7 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { eur } from "@/lib/mock-data";
+import { eur, type Video } from "@/lib/mock-data";
 import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/admin/videos/")({
@@ -24,11 +24,56 @@ function AdminVideosPage() {
   const { ready, videos, deleteVideo } = useStore();
   if (!ready) return <PageLoader />;
 
+  const remove = (video: Video) => {
+    if (window.confirm(`¿Eliminar “${video.title}”?`)) {
+      deleteVideo(video.id);
+      toast.success("Vídeo eliminado");
+    }
+  };
+
   return (
     <>
       <p className="text-stencil text-xs text-primary">Catálogo interno</p>
       <h1 className="mt-2 text-3xl">Vídeos</h1>
-      <div className="surface-panel mt-8 overflow-hidden">
+
+      <div className="mt-8 space-y-3 md:hidden">
+        {videos.map((v) => (
+          <article key={v.id} className="surface-panel overflow-hidden">
+            <div className="flex gap-3 p-4">
+              <img src={v.thumbnail} alt="" className="h-16 w-24 shrink-0 object-cover" />
+              <div className="min-w-0 flex-1">
+                <p className="font-medium leading-snug">{v.title}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {v.slugTag} · {v.category}
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <span className="text-stencil text-sm text-primary">{eur(v.price)}</span>
+                  <Badge variant={v.published ? "default" : "secondary"}>
+                    {v.published ? "Publicado" : "Borrador"}
+                  </Badge>
+                </div>
+              </div>
+            </div>
+            <div className="flex border-t border-border">
+              <Button asChild size="sm" variant="ghost" className="flex-1 rounded-none">
+                <Link to="/admin/videos/$id" params={{ id: v.id }}>
+                  <Pencil className="h-4 w-4" /> Editar
+                </Link>
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="flex-1 rounded-none text-destructive"
+                onClick={() => remove(v)}
+              >
+                <Trash2 className="h-4 w-4" /> Eliminar
+              </Button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="surface-panel mt-8 hidden overflow-x-auto md:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -64,16 +109,7 @@ function AdminVideosPage() {
                       <Pencil className="h-4 w-4" />
                     </Link>
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => {
-                      if (window.confirm(`¿Eliminar “${v.title}”?`)) {
-                        deleteVideo(v.id);
-                        toast.success("Vídeo eliminado");
-                      }
-                    }}
-                  >
+                  <Button size="sm" variant="ghost" onClick={() => remove(v)}>
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </TableCell>
